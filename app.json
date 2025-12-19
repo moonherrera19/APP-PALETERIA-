@@ -6,14 +6,37 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-image-picker",
+      "expo-sqlite"
+    ],
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Necesitamos tu ubicación para asignarte rutas de entrega.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Usamos tu ubicación en segundo plano durante la entrega.",
+        "UIBackgroundModes": [
+          "location",
+          "location"
+        ],
+        "NSCameraUsageDescription": "Necesitamos la cámara para tomar tu foto de perfil.",
+        "NSPhotoLibraryUsageDescription": "Necesitamos acceder a tus fotos para elegir tu imagen de perfil.",
+        "NSPhotoLibraryAddUsageDescription": "Permite guardar tu foto de perfil en tu galería.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.anonymous.paleteriaapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,10 +44,29 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+
+      "softwareKeyboardLayoutMode": "pan",
+
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.anonymous.paleteriaapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "71973ab9-6f6a-4423-a565-8378beedbc08"
+      }
     }
   }
 }
