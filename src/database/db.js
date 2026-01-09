@@ -2,7 +2,7 @@ import { openDatabaseSync } from "expo-sqlite";
 
 export const db = openDatabaseSync("paleteria.db");
 
-// 👇 AGREGA ESTO TAL CUAL
+
 export const verBD = () => {
   try {
     const result = db.runSync(
